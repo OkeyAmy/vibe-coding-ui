@@ -13,7 +13,7 @@ export function ChatHeader() {
     <>
       <div className="fixed z-50 pt-6 md:pt-8 top-0 left-0 w-full">
         <header className="flex items-center justify-between container max-w-6xl mx-auto px-4">
-          <Link href="/">
+          <Link href="/" className="hover:opacity-80 transition-opacity">
             <Logo className="w-[100px] md:w-[120px]" />
           </Link>
           <Button

@@ -13,17 +13,20 @@ interface ChatMessagesProps {
 
 export function ChatMessages({ messages, isLoading }: ChatMessagesProps) {
   return (
-    <>
+    <div className="space-y-6">
       {messages.map((message) => (
         <div
           key={message.id}
-          className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+          className={`flex flex-col ${message.role === "user" ? "items-end" : "items-start"}`}
         >
+          <span className="text-[10px] font-mono text-foreground/40 mb-1 px-1">
+            {message.role === "user" ? "You" : "AI"}
+          </span>
           <div
-            className={`max-w-xs px-4 py-3 rounded-lg font-mono text-sm ${
+            className={`max-w-[90%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
               message.role === "user"
-                ? "bg-primary/20 text-foreground border border-primary/40"
-                : "bg-zinc-800/50 text-foreground/90 border border-zinc-700"
+                ? "bg-zinc-800 text-foreground rounded-tr-sm"
+                : "bg-transparent text-foreground/90 border border-zinc-800 rounded-tl-sm"
             }`}
           >
             {message.content}
@@ -32,37 +35,18 @@ export function ChatMessages({ messages, isLoading }: ChatMessagesProps) {
       ))}
 
       {isLoading && (
-        <div className="flex justify-start">
-          <div className="bg-zinc-800/50 border border-zinc-700 rounded-lg px-4 py-3 flex items-center gap-2">
+        <div className="flex flex-col items-start">
+          <span className="text-[10px] font-mono text-foreground/40 mb-1 px-1">AI</span>
+          <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl rounded-tl-sm px-4 py-3 flex items-center gap-2">
             <div className="flex gap-1">
-              <div className="w-2 h-2 bg-primary rounded-full animate-bounce" />
-              <div className="w-2 h-2 bg-primary rounded-full animate-bounce delay-100" />
-              <div className="w-2 h-2 bg-primary rounded-full animate-bounce delay-200" />
+              <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" />
+              <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce delay-100" />
+              <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce delay-200" />
             </div>
-            <span className="text-xs text-foreground/60 font-mono">AI is vibing...</span>
+            <span className="text-xs text-foreground/50 font-mono ml-2">Vibing...</span>
           </div>
         </div>
       )}
-
-      <style jsx>{`
-        @keyframes bounce {
-          0%, 100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(-4px);
-          }
-        }
-        .animate-bounce {
-          animation: bounce 1.5s infinite;
-        }
-        .delay-100 {
-          animation-delay: 0.1s;
-        }
-        .delay-200 {
-          animation-delay: 0.2s;
-        }
-      `}</style>
-    </>
+    </div>
   );
 }
